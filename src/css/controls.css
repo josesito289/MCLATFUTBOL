@@ -1,0 +1,161 @@
+/* controls.css — joystick izquierdo, 4 botones de accion, pausa central */
+
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none; /* los hijos reactivan pointer-events donde hace falta */
+}
+
+.controls[hidden] {
+  display: none !important;
+}
+
+/* ---------- joystick ---------- */
+
+.joystick-zone {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  width: min(34vw, 220px);
+  height: min(34vw, 220px);
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.joystick-base {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid var(--color-borde);
+}
+
+.joystick-stick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42%;
+  aspect-ratio: 1;
+  margin-left: -21%;
+  margin-top: -21%;
+  border-radius: 50%;
+  background: var(--color-acento);
+  opacity: 0.9;
+  transition: transform 0.04s linear;
+}
+
+/* ---------- pausa ---------- */
+
+.btn-pause {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-panel-claro);
+  border: 1px solid var(--color-borde);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  z-index: 2;
+}
+
+/* ---------- 4 botones de accion ---------- */
+
+.action-buttons {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: min(34vw, 220px);
+  height: min(34vw, 220px);
+  pointer-events: none;
+}
+
+.btn-action {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-panel-claro);
+  border: 1px solid var(--color-borde);
+  pointer-events: auto;
+  font-weight: 700;
+}
+
+.btn-action:active {
+  filter: brightness(1.3);
+}
+
+/* disposicion tipo "diamante" dentro de la zona de botones */
+.btn-action[data-action="action1"] { right: 34%; bottom: 60%; }
+.btn-action[data-action="action2"] { right: 2%; bottom: 30%; }
+.btn-action[data-action="action3"] { right: 34%; bottom: 2%; }
+.btn-action[data-action="action4"] { right: 66%; bottom: 30%; }
+
+/* ---------- menu de pausa ---------- */
+
+.pause-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pause-menu[hidden] {
+  display: none !important;
+}
+
+.pause-menu-box {
+  background: var(--color-panel);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  width: min(320px, 90vw);
+  text-align: center;
+}
+
+.pause-menu-box h2 {
+  margin-top: 0;
+}
+
+/* ---------- pantallas bajas (telefono en horizontal, p. ej. Galaxy S21) ---------- */
+/* Probando con Chromium real a 900x420 (viewport tipico de un telefono en
+   horizontal) se detecto que el joystick/botones de 220px de alto tapan y
+   bloquean clicks sobre el menu izquierdo y los recuadros de la derecha de
+   la pantalla principal (ver README §11). Agregar relleno (padding-bottom)
+   a esos contenedores NO alcanza a resolverlo porque su contenido no crece
+   para llenar el espacio disponible, asi que se apila desde arriba igual.
+   La solucion real es que los controles ocupen menos alto en pantallas
+   bajas. */
+@media (max-height: 520px) {
+  .joystick-zone,
+  .action-buttons {
+    width: min(20vw, 90px);
+    height: min(20vw, 90px);
+  }
+
+  .btn-action {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+
+  .btn-pause {
+    width: 38px;
+    height: 38px;
+    bottom: 4px;
+    font-size: 0.8rem;
+  }
+}

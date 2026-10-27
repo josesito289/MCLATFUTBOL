@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Futbol Manager PWA</title>
+<meta name="theme-color" content="#0d4a2e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="src/assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="src/assets/icons/icon-192.png">
+<link rel="stylesheet" href="src/css/base.css">
+<link rel="stylesheet" href="src/css/screens.css">
+<link rel="stylesheet" href="src/css/controls.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Aviso de rotacion: se muestra si el dispositivo esta en vertical -->
+  <div id="rotate-overlay" class="rotate-overlay" hidden>
+    <p>Gira tu pantalla<br><span>Este juego se juega en horizontal</span></p>
+  </div>
+
+  <!-- ===================== PANTALLA INICIAL (Fase 1.1) ===================== -->
+  <section id="screen-inicial" class="screen" data-screen="inicial">
+    <div class="inicial-box">
+      <h1 class="titulo-juego">Futbol Manager</h1>
+      <button id="btn-nueva-carrera" class="btn-primary">Nueva carrera</button>
+      <button id="btn-cargar-carrera" class="btn-primary">Cargar carrera</button>
+      <div id="inicial-cargar-fallback" class="inicial-cargar-fallback" hidden>
+        <p>No hay ninguna partida guardada en este dispositivo.</p>
+        <label class="file-label" for="input-import-backup">Importar respaldo (.json)</label>
+        <input type="file" id="input-import-backup" accept="application/json">
+      </div>
+      <p id="inicial-error" class="mensaje-error" hidden></p>
+    </div>
+  </section>
+
+  <!-- ============== PANTALLA DE CARGA / INICIO DE CARRERA (Fase 1.1) ============== -->
+  <section id="screen-carga" class="screen" data-screen="carga" hidden>
+    <div class="screen-topbar">
+      <button data-action="back" class="btn-back">&larr; Atr&aacute;s</button>
+    </div>
+    <div class="carga-box">
+      <h2>Nueva carrera</h2>
+      <form id="form-nueva-carrera" novalidate>
+        <label>Pa&iacute;s
+          <select id="select-pais" required></select>
+        </label>
+        <label>Liga
+          <select id="select-liga" required></select>
+        </label>
+        <label>Equipo de f&uacute;tbol
+          <select id="select-equipo" required></select>
+        </label>
+
+        <div id="equipo-preview" class="equipo-preview" hidden>
+          <span id="equipo-preview-colores" class="equipo-preview-colores"></span>
+          <span id="equipo-preview-texto"></span>
+        </div>
+
+        <label>Nombre de DT
+          <input type="text" id="input-dt-nombre" maxlength="40" required>
+        </label>
+        <label>Nacionalidad
+          <select id="select-dt-nacionalidad" required></select>
+        </label>
+        <label>Edad
+          <input type="number" id="input-dt-edad" min="25" max="80" value="40" required>
+        </label>
+        <label>Temporada / a&ntilde;o de inicio
+          <select id="select-temporada" required></select>
+        </label>
+
+        <button type="submit" id="btn-guardar-continuar" class="btn-primary">Guardar y continuar</button>
+      </form>
+      <p id="carga-error" class="mensaje-error" hidden></p>
+      <p id="carga-cargando" class="mensaje-info" hidden>Cargando datos del equipo seleccionado...</p>
+    </div>
+  </section>
+
+  <!-- ===================== PANTALLA PRINCIPAL (Fase 1.1) ===================== -->
+  <section id="screen-principal" class="screen" data-screen="principal" hidden>
+    <header class="principal-header">
+      <div class="header-identidad">
+        <span id="header-colores" class="header-colores"></span>
+        <div class="header-textos">
+          <div id="header-equipo" class="header-equipo">&mdash;</div>
+          <div id="header-dt" class="header-dt">&mdash;</div>
+          <div id="header-fecha" class="header-fecha">&mdash;</div>
+        </div>
+      </div>
+      <div class="header-apoyos">
+        <div class="apoyo-item">Posici&oacute;n <span id="header-posicion">&mdash;</span></div>
+        <div class="apoyo-item">Junta <span id="header-junta">&mdash;</span></div>
+        <div class="apoyo-item">Afici&oacute;n <span id="header-aficion">&mdash;</span></div>
+        <div class="apoyo-item">Plantilla <span id="header-plantilla">&mdash;</span></div>
+      </div>
+      <div class="header-botones">
+        <button data-action="back" class="btn-back">Atr&aacute;s</button>
+        <button data-action="home" class="btn-home">Men&uacute;</button>
+        <button id="btn-generar-reporte" class="btn-report">Generar reporte</button>
+      </div>
+    </header>
+
+    <div class="principal-body">
+      <nav class="principal-menu">
+        <button class="menu-item" data-target="sub-partido">Avanzar o ir al partido</button>
+        <button class="menu-item" data-target="sub-estadisticas">Estad&iacute;sticas y reportes</button>
+        <button class="menu-item" data-target="sub-plantilla">Plantilla y transferencias</button>
+        <button class="menu-item" data-target="sub-oficina">Oficina</button>
+        <button class="menu-item" data-target="sub-academia">Academia juvenil</button>
+      </nav>
+
+      <div class="principal-right">
+        <div class="top-info">
+          <div class="info-box">Pr&oacute;ximo partido<br><strong id="info-proximo">&mdash;</strong></div>
+          <div class="info-box">Posici&oacute;n en liga<br><strong id="info-posicion">&mdash;</strong></div>
+          <div class="info-box">Presupuesto<br><strong id="info-presupuesto">&mdash;</strong></div>
+        </div>
+
+        <div class="noticias-box">
+          <div id="noticia-imagen" class="noticia-imagen"></div>
+          <div id="noticia-texto" class="noticia-texto">&mdash;</div>
+        </div>
+
+        <div id="liga-nombre" class="liga-nombre">&mdash;</div>
+        <div class="tabla-liga-box">
+          <table id="tabla-liga">
+            <thead>
+              <tr><th>#</th><th>Equipo</th><th>Nivel</th><th>Estrellas</th></tr>
+            </thead>
+            <tbody id="tabla-liga-body"></tbody>
+          </table>
+          <p class="tabla-nota">Posiciones preliminares (orden por valoraci&oacute;n) &mdash; la tabla real de puntos se calcula a partir de la Fase 2, cuando exista el motor de partidos.</p>
+        </div>
+
+        <div class="resultados-box">
+          <button class="nav-side" data-nav="resultados-prev" aria-label="Anterior" disabled>&lsaquo;</button>
+          <div class="resultados-content">
+            <h3>Resultados de la jornada</h3>
+            <p id="resultados-placeholder">A&uacute;n no hay partidos jugados (el motor de partidos llega en la Fase 2).</p>
+          </div>
+          <button class="nav-side" data-nav="resultados-next" aria-label="Siguiente" disabled>&rsaquo;</button>
+        </div>
+
+        <div class="proximos-box">
+          <button class="nav-side" data-nav="proximos-prev" aria-label="Anterior" disabled>&lsaquo;</button>
+          <div class="proximos-content">
+            <h3>Pr&oacute;ximos partidos</h3>
+            <p id="proximos-placeholder">El calendario de la temporada se genera en la Fase 2.</p>
+          </div>
+          <button class="nav-side" data-nav="proximos-next" aria-label="Siguiente" disabled>&rsaquo;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUBPANTALLAS (stubs, Fase 1.2) ===================== -->
+  <section id="screen-sub-partido" class="screen screen-sub" data-screen="sub-partido" hidden>
+    <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
+    <div class="sub-placeholder">
+      <h2>Partido del d&iacute;a</h2>
+      <p>El simulador de partido se desarrolla en la Fase 2, segu&uacute;n lo acordado.</p>
+    </div>
+  </section>
+
+  <section id="screen-sub-estadisticas" class="screen screen-sub" data-screen="sub-estadisticas" hidden>
+    <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
+    <div class="sub-dos-columnas">
+
+      <!-- ===== columna izquierda: liga + tabla, jugador propio ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-60">
+          <div class="sub-caja-header">
+            <select id="est-select-pais" class="select-chico"></select>
+            <select id="est-select-liga" class="select-chico"></select>
+          </div>
+          <div class="sub-caja-scroll">
+            <table class="tabla-stats">
+              <thead>
+                <tr><th>#</th><th>Equipo</th><th>Pts</th><th>PJ</th><th>V</th><th>E</th><th>D</th><th>DG</th><th>GF</th><th>GC</th></tr>
+              </thead>
+              <tbody id="est-tabla-body"></tbody>
+            </table>
+            <p class="tabla-nota">Todav&iacute;a no se jug&oacute; ning&uacute;n partido (motor de partidos: Fase 2) &mdash; todas las columnas parten en 0; el orden es provisional por valoraci&oacute;n del equipo.</p>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-40">
+          <div class="sub-caja-header"><strong>Mi jugador</strong></div>
+          <div class="ficha-jugador-nav">
+            <button class="nav-side" id="est-propio-prev" aria-label="Anterior">&lsaquo;</button>
+            <div id="est-propio-ficha" class="ficha-jugador"></div>
+            <button class="nav-side" id="est-propio-next" aria-label="Siguiente">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== columna derecha: top-10 de la liga, jugador rival ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-60">
+          <div class="sub-caja-header"><strong>Top de la liga</strong></div>
+          <div class="sub-caja-scroll">
+            <p id="est-top10-vacio" class="mensaje-info">A&uacute;n no hay estad&iacute;sticas de la temporada (0 partidos jugados). Cuando exista el motor de partidos (Fase 2) ac&aacute; aparecer&aacute;n m&aacute;ximo goleador, m&aacute;ximo asistidor, mejor portero y el listado de lesionados de la liga.</p>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-40">
+          <div class="sub-caja-header">
+            <select id="est-select-equipo-rival" class="select-chico"></select>
+          </div>
+          <div class="ficha-jugador-nav">
+            <button class="nav-side" id="est-rival-prev" aria-label="Anterior">&lsaquo;</button>
+            <div id="est-rival-ficha" class="ficha-jugador"></div>
+            <button class="nav-side" id="est-rival-next" aria-label="Siguiente">&rsaquo;</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="screen-sub-plantilla" class="screen screen-sub" data-screen="sub-plantilla" hidden>
+    <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
+    <div class="sub-dos-columnas">
+
+      <!-- ===== columna izquierda: mi plantilla ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-60">
+          <div class="sub-caja-header"><strong>Mi plantilla (primer equipo)</strong></div>
+          <div class="sub-caja-scroll">
+            <table class="tabla-stats tabla-seleccionable">
+              <thead>
+                <tr><th>Nombre</th><th>Pos</th><th>GEN</th><th>Pot</th><th>Cans.</th><th>Edad</th><th>Rend.</th></tr>
+              </thead>
+              <tbody id="pla-propio-tabla-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-20">
+          <div id="pla-propio-ficha" class="ficha-jugador"><p class="mensaje-info">Elegí un jugador de la lista.</p></div>
+        </div>
+
+        <div class="sub-caja sub-caja-gestion">
+          <label class="label-chico">Listado de negociación
+            <select id="pla-select-listado" class="select-chico" disabled>
+              <option value="">Ninguno</option>
+              <option value="Transferible">Transferible</option>
+              <option value="Cedible">Cedible (1 año)</option>
+            </select>
+          </label>
+          <div class="gestion-fila">
+            <button id="pla-btn-renovar" class="btn-gestion" disabled>Renovar contrato</button>
+            <button id="pla-btn-liberar" class="btn-gestion btn-gestion-peligro" disabled>Liberar</button>
+          </div>
+          <div id="pla-form-renovar" class="gestion-form" hidden>
+            <label>Nueva duraci&oacute;n (a&ntilde;os)
+              <input type="number" id="pla-input-duracion" min="1" max="5" value="3">
+            </label>
+            <label>Nuevo sueldo semanal (USD)
+              <input type="number" id="pla-input-sueldo" min="15" step="1">
+            </label>
+            <button id="pla-btn-confirmar-renovar" class="btn-primary">Confirmar renovaci&oacute;n</button>
+          </div>
+          <p id="pla-gestion-mensaje" class="mensaje-info" hidden></p>
+        </div>
+
+        <div class="sub-caja sub-caja-gestion">
+          <div class="sub-caja-header"><strong>Solicitudes de negociaci&oacute;n</strong></div>
+          <div id="pla-solicitudes-lista" class="lista-compacta">
+            <p class="mensaje-info">No hay solicitudes pendientes de otros equipos por ahora.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== columna derecha: mercado / rivales ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-60">
+          <div class="sub-caja-header">
+            <select id="pla-select-pais" class="select-chico"></select>
+            <select id="pla-select-liga" class="select-chico"></select>
+            <select id="pla-select-equipo-rival" class="select-chico"></select>
+          </div>
+          <div class="sub-caja-scroll">
+            <table class="tabla-stats tabla-seleccionable">
+              <thead>
+                <tr><th>Nombre</th><th>Pos</th><th>GEN</th><th>Pot</th><th>Edad</th><th>Rend.</th></tr>
+              </thead>
+              <tbody id="pla-rival-tabla-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-20">
+          <div id="pla-rival-ficha" class="ficha-jugador"><p class="mensaje-info">Elegí un equipo y un jugador.</p></div>
+        </div>
+
+        <div class="sub-caja sub-caja-gestion">
+          <label class="label-chico">Iniciar negociaci&oacute;n
+            <select id="pla-select-tipo-negociacion" class="select-chico" disabled>
+              <option value="">—</option>
+              <option value="Transferencia">Transferir</option>
+              <option value="Cesion">Ceder (pedir cedido)</option>
+            </select>
+          </label>
+          <div id="pla-form-negociacion" class="gestion-form" hidden>
+            <label>Valor derechos ofrecido (USD)
+              <input type="number" id="pla-input-valor-derechos" min="0" step="1">
+            </label>
+            <label id="pla-label-sueldo">Sueldo semanal ofrecido (USD)
+              <input type="number" id="pla-input-valor-sueldo" min="15" step="1">
+            </label>
+            <label id="pla-label-duracion">Duraci&oacute;n (a&ntilde;os)
+              <input type="number" id="pla-input-valor-duracion" min="1" max="5" value="3">
+            </label>
+            <button id="pla-btn-enviar-negociacion" class="btn-primary">Enviar oferta</button>
+          </div>
+          <p id="pla-negociacion-mensaje" class="mensaje-info" hidden></p>
+        </div>
+
+        <div class="sub-caja sub-caja-gestion">
+          <div class="sub-caja-header"><strong>Mis ofertas enviadas</strong></div>
+          <div id="pla-enviadas-lista" class="lista-compacta"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="screen-sub-oficina" class="screen screen-sub" data-screen="sub-oficina" hidden>
+    <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
+    <!-- Nota (ver README §11): el pedido original solo describe contenido
+         para "la parte izquierda" de esta subpantalla (no hay una "parte
+         derecha" en la especificación de Oficina, a diferencia de las
+         otras 3 subpantallas) -> se usa el ancho completo en una sola
+         columna, respetando el orden de bloques pedido. -->
+    <div class="sub-una-columna">
+
+      <div class="sub-caja sub-caja-80">
+        <div class="oficina-kpis">
+          <div class="kpi-item">Costos a la fecha<strong id="ofi-kpi-costos">&mdash;</strong></div>
+          <div class="kpi-item">Salarios (proy. anual)<strong id="ofi-kpi-salarios">&mdash;</strong></div>
+          <div class="kpi-item">Saldo presupuesto<strong id="ofi-kpi-saldo">&mdash;</strong></div>
+          <div class="kpi-item">Confianza junta<strong id="ofi-kpi-junta">&mdash;</strong></div>
+          <div class="kpi-item">Apoyo afici&oacute;n<strong id="ofi-kpi-aficion">&mdash;</strong></div>
+          <div class="kpi-item">Apoyo plantilla<strong id="ofi-kpi-plantilla">&mdash;</strong></div>
+        </div>
+        <div class="oficina-subheader">
+          Valoraci&oacute;n del equipo: <strong id="ofi-estrellas">&mdash;</strong>
+        </div>
+
+        <button id="ofi-btn-saldo-inicial" class="btn-gestion">Ver saldo de presupuesto inicial</button>
+        <p id="ofi-saldo-inicial-texto" class="mensaje-info" hidden></p>
+
+        <div class="sub-caja-scroll sub-caja-scroll-ledger">
+          <table class="tabla-stats">
+            <thead>
+              <tr><th>Tipo</th><th>Descripci&oacute;n</th><th>Fecha</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>
+            </thead>
+            <tbody id="ofi-ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="sub-caja sub-caja-gestion">
+        <div class="sub-caja-header"><strong>Patrocinio de temporada</strong></div>
+        <p class="mensaje-info">Se elige una vez por temporada, idealmente en las primeras 3 semanas (ese l&iacute;mite real depende del calendario de la Fase 2; por ahora se puede elegir en cualquier momento).</p>
+        <div id="ofi-patrocinio-opciones" class="lista-compacta"></div>
+      </div>
+
+      <div class="sub-caja sub-caja-gestion">
+        <div class="sub-caja-header"><strong>Gastos opcionales</strong></div>
+        <div id="ofi-gastos-opciones" class="lista-compacta"></div>
+      </div>
+
+      <div class="sub-caja sub-caja-gestion">
+        <div class="sub-caja-header"><strong>Mensajes de junta y afici&oacute;n</strong></div>
+        <div id="ofi-mensajes-lista" class="lista-compacta"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="screen-sub-academia" class="screen screen-sub" data-screen="sub-academia" hidden>
+    <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
+    <div class="sub-dos-columnas">
+
+      <!-- ===== columna izquierda: liga+tabla, filial propio, gestion ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-50">
+          <div class="sub-caja-header">
+            <select id="aca-select-pais" class="select-chico"></select>
+            <select id="aca-select-liga" class="select-chico"></select>
+          </div>
+          <div class="sub-caja-scroll">
+            <table class="tabla-stats">
+              <thead>
+                <tr><th>#</th><th>Equipo</th><th>Pts</th><th>PJ</th><th>V</th><th>E</th><th>D</th><th>DG</th><th>GF</th><th>GC</th></tr>
+              </thead>
+              <tbody id="aca-tabla-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-30">
+          <div class="sub-caja-header"><strong>Mi academia (filial)</strong></div>
+          <div class="ficha-jugador-nav">
+            <button class="nav-side" id="aca-propio-prev" aria-label="Anterior">&lsaquo;</button>
+            <div id="aca-propio-ficha" class="ficha-jugador"></div>
+            <button class="nav-side" id="aca-propio-next" aria-label="Siguiente">&rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-gestion">
+          <div class="gestion-fila">
+            <button id="aca-btn-subir" class="btn-gestion">Subir al primer equipo</button>
+            <button id="aca-btn-liberar" class="btn-gestion btn-gestion-peligro">Liberar jugador</button>
+          </div>
+          <div id="aca-form-subir" class="gestion-form" hidden>
+            <label>Sueldo semanal (USD)
+              <input type="number" id="aca-input-sueldo" min="15" step="1">
+            </label>
+            <label>Duraci&oacute;n de contrato (a&ntilde;os)
+              <input type="number" id="aca-input-duracion" min="1" max="5" value="2">
+            </label>
+            <button id="aca-btn-registrar" class="btn-primary">Registrar</button>
+          </div>
+          <p id="aca-gestion-mensaje" class="mensaje-info" hidden></p>
+        </div>
+      </div>
+
+      <!-- ===== columna derecha: top-10, jugador rival, marcar interes ===== -->
+      <div class="sub-columna">
+        <div class="sub-caja sub-caja-60">
+          <div class="sub-caja-header"><strong>Top de la liga</strong></div>
+          <div class="sub-caja-scroll">
+            <p class="mensaje-info">A&uacute;n no hay estad&iacute;sticas de la temporada (0 partidos jugados).</p>
+          </div>
+        </div>
+
+        <div class="sub-caja sub-caja-40">
+          <div class="sub-caja-header">
+            <select id="aca-select-equipo-rival" class="select-chico"></select>
+          </div>
+          <div class="ficha-jugador-nav">
+            <button class="nav-side" id="aca-rival-prev" aria-label="Anterior">&lsaquo;</button>
+            <div id="aca-rival-ficha" class="ficha-jugador"></div>
+            <button class="nav-side" id="aca-rival-next" aria-label="Siguiente">&rsaquo;</button>
+          </div>
+          <div class="gestion-fila">
+            <button id="aca-btn-marcar-interes" class="btn-gestion">Marcar como interesante</button>
+          </div>
+          <p id="aca-interes-mensaje" class="mensaje-info" hidden></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== CONTROLES: joystick + 4 botones + pausa ===================== -->
+  <div id="controls" class="controls" hidden>
+    <div id="joystick-zone" class="joystick-zone">
+      <div id="joystick-base" class="joystick-base">
+        <div id="joystick-stick" class="joystick-stick"></div>
+      </div>
+    </div>
+
+    <button id="btn-pause" class="btn-pause" aria-label="Pausa">&#10073;&#10073;</button>
+
+    <div id="action-buttons" class="action-buttons">
+      <button class="btn-action" data-action="action1" aria-label="Accion 1">1</button>
+      <button class="btn-action" data-action="action2" aria-label="Accion 2">2</button>
+      <button class="btn-action" data-action="action3" aria-label="Accion 3">3</button>
+      <button class="btn-action" data-action="action4" aria-label="Accion 4">4</button>
+    </div>
+  </div>
+
+  <!-- ===================== MENU DE PAUSA ===================== -->
+  <div id="pause-menu" class="pause-menu" hidden>
+    <div class="pause-menu-box">
+      <h2>Pausa</h2>
+      <button id="btn-resume" class="btn-primary">Reanudar</button>
+      <button id="btn-export-backup" class="btn-primary">Exportar respaldo (.json)</button>
+      <button id="btn-go-home-from-pause" class="btn-primary">Ir al men&uacute; inicial</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="src/js/main.js"></script>
+</body>
+</html>

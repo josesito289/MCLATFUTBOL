@@ -1,0 +1,183 @@
+/* base.css — reset, variables y layout general (horizontal-first) */
+
+:root {
+  --color-fondo: #0d4a2e;
+  --color-fondo-claro: #156b43;
+  --color-panel: #123a27;
+  --color-panel-claro: #1a5133;
+  --color-texto: #f5f5f0;
+  --color-texto-tenue: #c7d9cd;
+  --color-acento: #e8b923;
+  --color-borde: rgba(255, 255, 255, 0.15);
+  --color-error: #ff6b6b;
+  --radius: 10px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+/* ---------- pantallas ---------- */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.screen[hidden] {
+  display: none !important;
+}
+
+/* ---------- aviso de rotacion ---------- */
+
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--color-fondo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+/* IMPORTANTE: sin esta regla, "display: flex" de arriba pisa el
+   "display: none" por defecto del navegador para [hidden], y el overlay
+   queda intercepando clicks en TODA la pantalla aunque este oculto. Se
+   encontro este bug probando la app en un Chromium real (ver README §11). */
+.rotate-overlay[hidden] {
+  display: none;
+}
+
+.rotate-overlay span {
+  display: block;
+  color: var(--color-texto-tenue);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------- botones genericos ---------- */
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--radius);
+  color: var(--color-texto);
+  touch-action: manipulation;
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  margin: 0.6rem auto;
+  padding: 0.85rem 1rem;
+  background: var(--color-acento);
+  color: #1a1a1a;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.btn-primary:active {
+  filter: brightness(0.9);
+}
+
+.btn-back,
+.btn-home,
+.btn-report {
+  padding: 0.5rem 0.9rem;
+  background: var(--color-panel-claro);
+  font-size: 0.9rem;
+}
+
+.btn-back:active,
+.btn-home:active,
+.btn-report:active {
+  filter: brightness(1.2);
+}
+
+.screen-topbar {
+  padding: 0.6rem;
+  flex-shrink: 0;
+}
+
+/* ---------- formularios ---------- */
+
+form label {
+  display: block;
+  margin: 0.6rem 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-tenue);
+}
+
+form select,
+form input[type="text"],
+form input[type="number"] {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.6rem;
+  background: var(--color-panel-claro);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radius);
+  color: var(--color-texto);
+  font-size: 1rem;
+}
+
+.mensaje-error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+.mensaje-info {
+  color: var(--color-texto-tenue);
+  font-size: 0.85rem;
+}
+
+/* ---------- utilidades ---------- */
+
+.sub-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: var(--color-texto-tenue);
+}
+
+.sub-placeholder h2 {
+  color: var(--color-texto);
+  margin-bottom: 0.4rem;
+}
