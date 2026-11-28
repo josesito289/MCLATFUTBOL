@@ -330,53 +330,60 @@
 
   <section id="screen-sub-oficina" class="screen screen-sub" data-screen="sub-oficina" hidden>
     <div class="screen-topbar"><button data-action="back" class="btn-back">&larr; Atr&aacute;s</button></div>
-    <!-- Nota (ver README §11): el pedido original solo describe contenido
-         para "la parte izquierda" de esta subpantalla (no hay una "parte
-         derecha" en la especificación de Oficina, a diferencia de las
-         otras 3 subpantallas) -> se usa el ancho completo en una sola
-         columna, respetando el orden de bloques pedido. -->
-    <div class="sub-una-columna">
 
-      <div class="sub-caja sub-caja-80">
-        <div class="oficina-kpis">
-          <div class="kpi-item">Costos a la fecha<strong id="ofi-kpi-costos">&mdash;</strong></div>
-          <div class="kpi-item">Salarios (proy. anual)<strong id="ofi-kpi-salarios">&mdash;</strong></div>
-          <div class="kpi-item">Saldo presupuesto<strong id="ofi-kpi-saldo">&mdash;</strong></div>
-          <div class="kpi-item">Confianza junta<strong id="ofi-kpi-junta">&mdash;</strong></div>
-          <div class="kpi-item">Apoyo afici&oacute;n<strong id="ofi-kpi-aficion">&mdash;</strong></div>
-          <div class="kpi-item">Apoyo plantilla<strong id="ofi-kpi-plantilla">&mdash;</strong></div>
+    <!-- Reordenado a pedido (ver README §13): mensajes de junta/afición primero,
+         arriba de todo; debajo, 2 columnas 32%/68% (antes era 1 sola columna
+         porque el pedido original no definía una "parte derecha" — ahora sí). -->
+    <div class="ofi-top-mensajes sub-caja sub-caja-gestion">
+      <div class="sub-caja-header"><strong>Mensajes de junta y afici&oacute;n</strong></div>
+      <div id="ofi-mensajes-lista" class="lista-compacta"></div>
+    </div>
+
+    <div class="ofi-dos-columnas">
+
+      <!-- ===== columna izquierda (32%): KPIs, saldo inicial, patrocinio, gastos ===== -->
+      <div class="ofi-columna-izq">
+        <div class="sub-caja sub-caja-gestion">
+          <div class="oficina-kpis">
+            <div class="kpi-item">Costos a la fecha<strong id="ofi-kpi-costos">&mdash;</strong></div>
+            <div class="kpi-item">Salarios (proy. anual)<strong id="ofi-kpi-salarios">&mdash;</strong></div>
+            <div class="kpi-item">Saldo presupuesto<strong id="ofi-kpi-saldo">&mdash;</strong></div>
+            <div class="kpi-item">Confianza junta<strong id="ofi-kpi-junta">&mdash;</strong></div>
+            <div class="kpi-item">Apoyo afici&oacute;n<strong id="ofi-kpi-aficion">&mdash;</strong></div>
+            <div class="kpi-item">Apoyo plantilla<strong id="ofi-kpi-plantilla">&mdash;</strong></div>
+          </div>
+          <div class="oficina-subheader">
+            Valoraci&oacute;n del equipo: <strong id="ofi-estrellas">&mdash;</strong>
+          </div>
+          <button id="ofi-btn-saldo-inicial" class="btn-gestion">Ver saldo de presupuesto inicial</button>
+          <p id="ofi-saldo-inicial-texto" class="mensaje-info" hidden></p>
         </div>
-        <div class="oficina-subheader">
-          Valoraci&oacute;n del equipo: <strong id="ofi-estrellas">&mdash;</strong>
+
+        <div class="sub-caja sub-caja-gestion">
+          <div class="sub-caja-header"><strong>Patrocinio de temporada</strong></div>
+          <p class="mensaje-info">Se elige una vez por temporada, en la pretemporada (ver README §13 — ventana real pendiente de que la Fase 2 traiga el calendario de temporada).</p>
+          <div id="ofi-patrocinio-opciones" class="lista-compacta"></div>
         </div>
 
-        <button id="ofi-btn-saldo-inicial" class="btn-gestion">Ver saldo de presupuesto inicial</button>
-        <p id="ofi-saldo-inicial-texto" class="mensaje-info" hidden></p>
-
-        <div class="sub-caja-scroll sub-caja-scroll-ledger">
-          <table class="tabla-stats">
-            <thead>
-              <tr><th>Tipo</th><th>Descripci&oacute;n</th><th>Fecha</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>
-            </thead>
-            <tbody id="ofi-ledger-body"></tbody>
-          </table>
+        <div class="sub-caja sub-caja-gestion">
+          <div class="sub-caja-header"><strong>Gastos opcionales</strong></div>
+          <div id="ofi-gastos-opciones" class="lista-compacta"></div>
         </div>
       </div>
 
-      <div class="sub-caja sub-caja-gestion">
-        <div class="sub-caja-header"><strong>Patrocinio de temporada</strong></div>
-        <p class="mensaje-info">Se elige una vez por temporada, idealmente en las primeras 3 semanas (ese l&iacute;mite real depende del calendario de la Fase 2; por ahora se puede elegir en cualquier momento).</p>
-        <div id="ofi-patrocinio-opciones" class="lista-compacta"></div>
-      </div>
-
-      <div class="sub-caja sub-caja-gestion">
-        <div class="sub-caja-header"><strong>Gastos opcionales</strong></div>
-        <div id="ofi-gastos-opciones" class="lista-compacta"></div>
-      </div>
-
-      <div class="sub-caja sub-caja-gestion">
-        <div class="sub-caja-header"><strong>Mensajes de junta y afici&oacute;n</strong></div>
-        <div id="ofi-mensajes-lista" class="lista-compacta"></div>
+      <!-- ===== columna derecha (68%): libro de movimientos ===== -->
+      <div class="ofi-columna-der">
+        <div class="sub-caja sub-caja-80">
+          <div class="sub-caja-header"><strong>Movimientos (transacciones diarias)</strong></div>
+          <div class="sub-caja-scroll">
+            <table class="tabla-stats">
+              <thead>
+                <tr><th>Tipo</th><th>Descripci&oacute;n</th><th>Fecha</th><th>Entradas</th><th>Salidas</th><th>Saldo</th></tr>
+              </thead>
+              <tbody id="ofi-ledger-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
     </div>

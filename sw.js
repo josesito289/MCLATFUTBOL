@@ -2,7 +2,7 @@
 // IMPORTANTE: subir CACHE_NAME cada vez que se agreguen/cambien archivos en una
 // nueva fase/subfase, si no el navegador puede seguir sirviendo la version vieja
 // desde cache y los cambios no se van a ver.
-const CACHE_NAME = "futman-cache-fase1.2-v3";
+const CACHE_NAME = "futman-cache-fase1.3-v1";
 
 const PRECACHE_FILES = [
   "./",

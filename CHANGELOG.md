@@ -6,6 +6,29 @@ Todas las entradas quedan en orden cronológico inverso (la más reciente arriba
 
 ---
 
+## [Fase 1.3] - 2026-11-27 (en curso)
+
+### Added
+- `data/*.csv` reemplazados por el **dataset completo real**: 720 equipos / 30.957 jugadores (antes era la muestra de 4 equipos / 45 jugadores de la Fase 0). Mismas columnas exactas que la muestra, así que no hizo falta tocar `csv.js`/`dataLoader.js`. Validado con un smoke test en Chromium real: el selector de equipos de "Nueva carrera" ahora lista los 18 equipos reales de la 1ª división argentina, y las tablas de rivales en Plantilla ya muestran jugadores reales en vez del estado vacío de la Fase 1.2 (limitación ya documentada en README §12, ahora resuelta).
+
+### Changed
+- **Pantalla de Oficina reordenada** a pedido: "Mensajes de junta y afición" pasa a estar arriba de todo (antes era el último recuadro); debajo, la pantalla pasa de 1 columna a **2 columnas desiguales**: izquierda 32% (KPIs, saldo inicial, patrocinio, gastos opcionales) y derecha 68% (libro de movimientos / transacciones diarias). Verificado con medición real de anchos en Chromium (288px/612px sobre 900px de viewport).
+
+### Fixed / Notes
+- `CACHE_NAME` subido a `futman-cache-fase1.3-v1` (dataset nuevo + HTML/CSS de Oficina cambiados).
+- El dataset completo pesa ~4.8MB solo en `jugadores.csv`; el Service Worker lo sigue precacheando igual que antes (cache-first), así que el único cambio notable es que la primera instalación offline tarda un poco más en descargar ese archivo.
+
+### Pending (resto del pedido de esta ronda, ver respuesta en el chat)
+- Calendario/fixture real de temporada.
+- Cálculo real de Junta/Afición/Plantilla al cierre de temporada.
+- IA de equipos rivales (ascensos de academia, aceptar/rechazar ofertas).
+- Ventana de fechas para elegir patrocinio.
+- Pantalla nueva "Instalaciones físicas" (Estadio + Instalaciones).
+- Imágenes reales en noticias.
+- Motor de simulación estadística de partidos (resultado + estadísticas de jugadores).
+
+---
+
 ## [Fase 1.2] - 2026-10-26
 
 ### Added

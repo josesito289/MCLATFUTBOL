@@ -5,3 +5,237 @@ Argentina,1,Bajo,Filial,28761,17680,41600,90
 Argentina,1,Bajo,Primer Equipo,541395,255476,905112,121
 Argentina,1,Medio,Filial,30802,16224,41600,161
 Argentina,1,Medio,Primer Equipo,586701,269724,980356,219
+Argentina,2,Alto,Filial,7813,5356,11492,90
+Argentina,2,Alto,Primer Equipo,139679,75608,228384,126
+Argentina,2,Bajo,Filial,7120,3796,12064,143
+Argentina,2,Bajo,Primer Equipo,115455,48828,207584,206
+Argentina,2,Medio,Filial,7346,4108,11336,88
+Argentina,2,Medio,Primer Equipo,121807,58084,204932,120
+Argentina,3,Alto,Filial,1982,1196,3432,112
+Argentina,3,Alto,Primer Equipo,32389,17056,58448,150
+Argentina,3,Bajo,Filial,1844,988,2808,106
+Argentina,3,Bajo,Primer Equipo,26852,10244,50076,149
+Argentina,3,Medio,Filial,1898,1092,3224,106
+Argentina,3,Medio,Primer Equipo,29365,11128,52832,152
+Argentina,4,Alto,Filial,780,780,780,111
+Argentina,4,Alto,Primer Equipo,6167,2288,11752,156
+Argentina,4,Bajo,Filial,780,780,780,109
+Argentina,4,Bajo,Primer Equipo,5127,2080,10556,154
+Argentina,4,Medio,Filial,780,780,780,113
+Argentina,4,Medio,Primer Equipo,5767,2236,11596,143
+Bolivia,1,Alto,Filial,8689,4264,14352,172
+Bolivia,1,Alto,Primer Equipo,136020,41288,256308,226
+Bolivia,1,Bajo,Filial,7411,4524,11856,70
+Bolivia,1,Bajo,Primer Equipo,103128,34164,174200,102
+Bolivia,1,Medio,Filial,7802,4368,13156,96
+Bolivia,1,Medio,Primer Equipo,118931,45864,219440,128
+Bolivia,2,Alto,Filial,1886,1144,3120,89
+Bolivia,2,Alto,Primer Equipo,26796,9620,43628,128
+Bolivia,2,Bajo,Filial,1680,1144,2548,57
+Bolivia,2,Bajo,Primer Equipo,19033,6864,36400,75
+Bolivia,2,Medio,Filial,1863,1144,3380,170
+Bolivia,2,Medio,Primer Equipo,25553,7644,43732,255
+Bolivia,3,Alto,Filial,780,780,780,98
+Bolivia,3,Alto,Primer Equipo,5564,2080,10452,144
+Bolivia,3,Bajo,Filial,780,780,780,113
+Bolivia,3,Bajo,Primer Equipo,4318,2132,10712,150
+Bolivia,3,Medio,Filial,780,780,780,111
+Bolivia,3,Medio,Primer Equipo,5243,2184,10920,150
+Bolivia,4,Alto,Filial,780,780,780,40
+Bolivia,4,Alto,Primer Equipo,2080,2080,2080,49
+Bolivia,4,Bajo,Filial,780,780,780,108
+Bolivia,4,Bajo,Primer Equipo,2080,2080,2080,153
+Bolivia,4,Medio,Filial,780,780,780,183
+Bolivia,4,Medio,Primer Equipo,2080,2080,2080,244
+Brasil,1,Alto,Filial,34118,22672,41600,17
+Brasil,1,Alto,Primer Equipo,744414,445016,1043744,23
+Brasil,1,Bajo,Filial,31001,20176,41600,75
+Brasil,1,Bajo,Primer Equipo,574986,312468,949624,104
+Brasil,1,Medio,Filial,33670,19084,41600,238
+Brasil,1,Medio,Primer Equipo,618250,310752,1039376,326
+Brasil,2,Alto,Filial,8401,4888,13832,113
+Brasil,2,Alto,Primer Equipo,147557,63856,240760,142
+Brasil,2,Bajo,Filial,7410,3848,13156,130
+Brasil,2,Bajo,Primer Equipo,123871,45968,216580,166
+Brasil,2,Medio,Filial,8122,4836,14196,92
+Brasil,2,Medio,Primer Equipo,136893,72800,213876,126
+Brasil,3,Alto,Filial,2216,1248,3120,74
+Brasil,3,Alto,Primer Equipo,34293,14248,64012,99
+Brasil,3,Bajo,Filial,1877,1040,2964,71
+Brasil,3,Bajo,Primer Equipo,27028,11076,46956,97
+Brasil,3,Medio,Filial,2100,1144,3328,182
+Brasil,3,Medio,Primer Equipo,32937,14092,64636,251
+Brasil,4,Alto,Filial,780,780,780,56
+Brasil,4,Alto,Primer Equipo,6441,2080,10920,73
+Brasil,4,Bajo,Filial,780,780,780,52
+Brasil,4,Bajo,Primer Equipo,5288,2080,10972,77
+Brasil,4,Medio,Filial,780,780,780,214
+Brasil,4,Medio,Primer Equipo,6191,2080,11544,302
+Chile,1,Alto,Filial,20637,11544,30888,55
+Chile,1,Alto,Primer Equipo,372337,128180,552344,68
+Chile,1,Bajo,Filial,17990,9152,29796,124
+Chile,1,Bajo,Primer Equipo,286202,102232,462748,169
+Chile,1,Medio,Filial,18663,10140,30836,144
+Chile,1,Medio,Primer Equipo,326224,113776,580008,211
+Chile,2,Alto,Filial,4688,2288,7436,140
+Chile,2,Alto,Primer Equipo,79532,32968,133848,192
+Chile,2,Bajo,Filial,3930,2288,6604,71
+Chile,2,Bajo,Primer Equipo,61833,29120,98800,102
+Chile,2,Medio,Filial,4456,2444,7228,104
+Chile,2,Medio,Primer Equipo,70877,23296,134056,145
+Chile,3,Alto,Filial,1230,780,1976,74
+Chile,3,Alto,Primer Equipo,18498,6084,33644,95
+Chile,3,Bajo,Filial,1078,780,1664,104
+Chile,3,Bajo,Primer Equipo,13493,4420,22152,152
+Chile,3,Medio,Filial,1087,780,1976,149
+Chile,3,Medio,Primer Equipo,14489,4004,26052,201
+Chile,4,Alto,Filial,780,780,780,54
+Chile,4,Alto,Primer Equipo,3083,2080,5304,75
+Chile,4,Bajo,Filial,780,780,780,74
+Chile,4,Bajo,Primer Equipo,2637,2080,5512,97
+Chile,4,Medio,Filial,780,780,780,190
+Chile,4,Medio,Primer Equipo,2861,2080,6240,277
+Colombia,1,Alto,Filial,21487,12168,34944,109
+Colombia,1,Alto,Primer Equipo,379553,169052,621868,158
+Colombia,1,Bajo,Filial,18909,9464,29172,94
+Colombia,1,Bajo,Primer Equipo,332131,176852,520468,125
+Colombia,1,Medio,Filial,20189,9100,33540,124
+Colombia,1,Medio,Primer Equipo,363941,190424,618540,170
+Colombia,2,Alto,Filial,5154,2860,7956,122
+Colombia,2,Alto,Primer Equipo,82740,36244,143416,180
+Colombia,2,Bajo,Filial,4438,2288,7852,141
+Colombia,2,Bajo,Primer Equipo,68356,17576,107640,205
+Colombia,2,Medio,Filial,4407,2392,6968,54
+Colombia,2,Medio,Primer Equipo,76264,23244,117052,72
+Colombia,3,Alto,Filial,1321,780,2184,53
+Colombia,3,Alto,Primer Equipo,20228,5356,36556,72
+Colombia,3,Bajo,Filial,1077,780,1768,99
+Colombia,3,Bajo,Primer Equipo,13729,4524,25844,156
+Colombia,3,Medio,Filial,1163,780,1872,158
+Colombia,3,Medio,Primer Equipo,16879,4524,30628,229
+Colombia,4,Alto,Filial,780,780,780,155
+Colombia,4,Alto,Primer Equipo,3279,2080,6396,225
+Colombia,4,Bajo,Filial,780,780,780,95
+Colombia,4,Bajo,Primer Equipo,2784,2080,5772,126
+Colombia,4,Medio,Filial,780,780,780,71
+Colombia,4,Medio,Primer Equipo,3213,2080,5668,99
+Ecuador,1,Alto,Filial,17030,7956,27144,93
+Ecuador,1,Alto,Primer Equipo,281694,89492,478816,125
+Ecuador,1,Bajo,Filial,14921,8320,23868,126
+Ecuador,1,Bajo,Primer Equipo,223259,71396,398892,175
+Ecuador,1,Medio,Filial,16287,7852,27092,110
+Ecuador,1,Medio,Primer Equipo,241625,86164,417456,153
+Ecuador,2,Alto,Filial,4008,2184,5980,85
+Ecuador,2,Alto,Primer Equipo,60009,17212,98332,130
+Ecuador,2,Bajo,Filial,3406,2028,5928,86
+Ecuador,2,Bajo,Primer Equipo,47194,12324,86216,123
+Ecuador,2,Medio,Filial,3754,1976,6604,139
+Ecuador,2,Medio,Primer Equipo,50387,15340,104208,195
+Ecuador,3,Alto,Filial,1059,780,1872,55
+Ecuador,3,Alto,Primer Equipo,12749,3588,26052,73
+Ecuador,3,Bajo,Filial,908,780,1508,130
+Ecuador,3,Bajo,Primer Equipo,9104,3588,17836,170
+Ecuador,3,Medio,Filial,983,780,1716,142
+Ecuador,3,Medio,Primer Equipo,10768,3640,24284,208
+Ecuador,4,Alto,Filial,780,780,780,18
+Ecuador,4,Alto,Primer Equipo,2385,2080,4160,28
+Ecuador,4,Bajo,Filial,780,780,780,124
+Ecuador,4,Bajo,Primer Equipo,2232,2080,3484,177
+Ecuador,4,Medio,Filial,780,780,780,177
+Ecuador,4,Medio,Primer Equipo,2237,2080,3952,261
+Paraguay,1,Alto,Filial,13428,6812,22984,111
+Paraguay,1,Alto,Primer Equipo,223277,112788,398164,151
+Paraguay,1,Bajo,Filial,11961,6500,20800,67
+Paraguay,1,Bajo,Primer Equipo,167899,47008,294684,101
+Paraguay,1,Medio,Filial,12485,6552,22568,147
+Paraguay,1,Medio,Primer Equipo,196964,59072,350428,196
+Paraguay,2,Alto,Filial,3092,1768,5928,91
+Paraguay,2,Alto,Primer Equipo,44249,13676,81536,120
+Paraguay,2,Bajo,Filial,2598,1664,4316,104
+Paraguay,2,Bajo,Primer Equipo,33673,10556,65052,147
+Paraguay,2,Medio,Filial,2932,1768,4992,138
+Paraguay,2,Medio,Primer Equipo,40791,13676,84136,179
+Paraguay,3,Alto,Filial,845,780,1300,90
+Paraguay,3,Alto,Primer Equipo,9721,3692,17472,124
+Paraguay,3,Bajo,Filial,807,780,1040,89
+Paraguay,3,Bajo,Primer Equipo,6789,3120,13988,129
+Paraguay,3,Medio,Filial,825,780,1352,144
+Paraguay,3,Medio,Primer Equipo,7532,3016,14872,206
+Paraguay,4,Alto,Filial,780,780,780,67
+Paraguay,4,Alto,Primer Equipo,2180,2080,3484,100
+Paraguay,4,Bajo,Filial,780,780,780,109
+Paraguay,4,Bajo,Primer Equipo,2086,2080,2548,144
+Paraguay,4,Medio,Filial,780,780,780,143
+Paraguay,4,Medio,Primer Equipo,2120,2080,2860,196
+Peru,1,Alto,Filial,15922,9672,25220,54
+Peru,1,Alto,Primer Equipo,255673,91520,433628,78
+Peru,1,Bajo,Filial,13728,7124,26312,145
+Peru,1,Bajo,Primer Equipo,216541,67496,389844,203
+Peru,1,Medio,Filial,14539,7332,26780,126
+Peru,1,Medio,Primer Equipo,237968,99892,389272,175
+Peru,2,Alto,Filial,3355,1872,5252,70
+Peru,2,Alto,Primer Equipo,54922,19084,99164,104
+Peru,2,Bajo,Filial,3141,1872,5096,89
+Peru,2,Bajo,Primer Equipo,43904,13728,98852,129
+Peru,2,Medio,Filial,3361,1976,5564,157
+Peru,2,Medio,Primer Equipo,49559,14248,94016,228
+Peru,3,Alto,Filial,912,780,1612,71
+Peru,3,Alto,Primer Equipo,12217,3432,23348,100
+Peru,3,Bajo,Filial,875,780,1300,141
+Peru,3,Bajo,Primer Equipo,9220,3432,20124,206
+Peru,3,Medio,Filial,911,780,1508,113
+Peru,3,Medio,Primer Equipo,10296,3692,19968,156
+Peru,4,Alto,Filial,780,780,780,108
+Peru,4,Alto,Primer Equipo,2470,2080,4576,154
+Peru,4,Bajo,Filial,780,780,780,40
+Peru,4,Bajo,Primer Equipo,2214,2080,3328,53
+Peru,4,Medio,Filial,780,780,780,185
+Peru,4,Medio,Primer Equipo,2250,2080,4212,253
+Uruguay,1,Alto,Filial,18522,8424,29432,70
+Uruguay,1,Alto,Primer Equipo,330171,168896,548756,96
+Uruguay,1,Bajo,Filial,15180,8112,23556,72
+Uruguay,1,Bajo,Primer Equipo,253910,78104,382876,94
+Uruguay,1,Medio,Filial,16490,8268,28132,179
+Uruguay,1,Medio,Primer Equipo,273047,91052,457808,245
+Uruguay,2,Alto,Filial,3953,2288,6916,109
+Uruguay,2,Alto,Primer Equipo,64276,28652,101452,148
+Uruguay,2,Bajo,Filial,3463,1976,6032,68
+Uruguay,2,Bajo,Primer Equipo,50424,11908,85436,102
+Uruguay,2,Medio,Filial,3823,2080,6344,145
+Uruguay,2,Medio,Primer Equipo,60524,19552,105144,200
+Uruguay,3,Alto,Filial,1056,780,1872,102
+Uruguay,3,Alto,Primer Equipo,14007,4316,29068,151
+Uruguay,3,Bajo,Filial,950,780,1404,94
+Uruguay,3,Bajo,Primer Equipo,10889,3588,19656,133
+Uruguay,3,Medio,Filial,994,780,1768,128
+Uruguay,3,Medio,Primer Equipo,12690,4056,23868,172
+Uruguay,4,Alto,Filial,780,780,780,71
+Uruguay,4,Alto,Primer Equipo,2823,2080,5876,105
+Uruguay,4,Bajo,Filial,780,780,780,123
+Uruguay,4,Bajo,Primer Equipo,2315,2080,3952,179
+Uruguay,4,Medio,Filial,780,780,780,128
+Uruguay,4,Medio,Primer Equipo,2432,2080,4888,176
+Venezuela,1,Alto,Filial,8913,5096,15548,75
+Venezuela,1,Alto,Primer Equipo,147032,64480,247312,99
+Venezuela,1,Bajo,Filial,7466,4316,11856,108
+Venezuela,1,Bajo,Primer Equipo,110409,30836,186212,145
+Venezuela,1,Medio,Filial,7814,4264,14040,139
+Venezuela,1,Medio,Primer Equipo,121612,61984,226096,195
+Venezuela,2,Alto,Filial,1944,1144,3224,72
+Venezuela,2,Alto,Primer Equipo,26862,8320,54184,104
+Venezuela,2,Bajo,Filial,1808,1144,3120,75
+Venezuela,2,Bajo,Primer Equipo,21543,7540,39988,93
+Venezuela,2,Medio,Filial,1821,1144,3224,179
+Venezuela,2,Medio,Primer Equipo,24431,8736,49348,252
+Venezuela,3,Alto,Filial,780,780,780,68
+Venezuela,3,Alto,Primer Equipo,5329,2184,8944,91
+Venezuela,3,Bajo,Filial,780,780,780,121
+Venezuela,3,Bajo,Primer Equipo,4255,2080,10296,191
+Venezuela,3,Medio,Filial,780,780,780,130
+Venezuela,3,Medio,Primer Equipo,5366,2236,11596,168
+Venezuela,4,Alto,Filial,780,780,780,37
+Venezuela,4,Alto,Primer Equipo,2080,2080,2080,51
+Venezuela,4,Bajo,Filial,780,780,780,117
+Venezuela,4,Bajo,Primer Equipo,2080,2080,2080,177
+Venezuela,4,Medio,Filial,780,780,780,155
+Venezuela,4,Medio,Primer Equipo,2080,2080,2080,230
