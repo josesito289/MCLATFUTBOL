@@ -15,6 +15,8 @@ import { getMiPrimerEquipo } from "./miEquipo.js";
 import { coloresEquipoAGradiente } from "./colorUtils.js";
 import { getEventosRecientes } from "./noticias.js";
 import { apoyoPlantilla } from "./playerUtils.js";
+import { equipoKey, getProximoPartido } from "./fixture.js";
+import { getTablaPosiciones } from "./motorPartidos.js";
 
 const NOTICIAS_PLACEHOLDER = [
   "Pretemporada en marcha: la plantilla se prepara para el arranque de la liga.",
@@ -95,6 +97,39 @@ function iniciarAlternanciaTabla(equipos, equipoActual) {
   }, 6000);
 }
 
+const NOMBRE_COMPETICION = {
+  liga: "Liga",
+  copaLocal: "Copa local",
+  copaInternacionalN1: "Copa Internacional Nivel 1",
+  copaInternacionalN2: "Copa Internacional Nivel 2",
+};
+
+/** Próximo partido (ver fixture.js/motorPartidos.js, Fase 1.3) y posición
+ * real en la tabla de liga (ver motorPartidos.js), ahora que ambos existen. */
+async function pintarProximoPartidoYPosicion(carrera, equipo) {
+  const miClave = equipoKey({ Pais: carrera.pais, Equipo: carrera.equipo });
+
+  const proximo = await getProximoPartido(miClave);
+  if (proximo) {
+    const esLocal = proximo.local === miClave;
+    const rivalClave = esLocal ? proximo.visitante : proximo.local;
+    const rival = rivalClave.split("||")[1];
+    const competicion = NOMBRE_COMPETICION[proximo.competicion] || proximo.competicion;
+    document.getElementById("info-proximo").textContent =
+      `Semana ${proximo.semana} · ${competicion}: ${esLocal ? "vs" : "@"} ${rival}`;
+  } else {
+    document.getElementById("info-proximo").textContent = "Temporada sin más partidos pendientes";
+  }
+
+  if (equipo) {
+    const tabla = await getTablaPosiciones(carrera.temporadaActual || 1, carrera.pais, equipo.Division);
+    const idx = tabla.findIndex((f) => f.equipoKey === miClave);
+    document.getElementById("info-posicion").textContent = idx >= 0 ? `${idx + 1}° (${tabla[idx].puntos} pts)` : "—";
+  } else {
+    document.getElementById("info-posicion").textContent = "—";
+  }
+}
+
 function onGenerarReporte() {
   alert(
     "Los reportes (historial de jornadas / jornada actual) se habilitan cuando haya partidos simulados — a partir de la Fase 2."
@@ -108,7 +143,7 @@ export async function refresh() {
   const carrera = await getCarreraActual();
   if (!carrera) return;
 
-  const equipo = await getEquipoPorNombre(carrera.equipo);
+  const equipo = await getEquipoPorNombre(carrera.pais, carrera.equipo);
 
   document.getElementById("header-equipo").textContent = carrera.equipo;
   document.getElementById("header-dt").textContent =
@@ -136,8 +171,7 @@ export async function refresh() {
     ? `${Math.round(apoyoPlantilla(primerEquipo))}`
     : "—";
 
-  document.getElementById("info-proximo").textContent = "Sin calendario aún";
-  document.getElementById("info-posicion").textContent = "—";
+  await pintarProximoPartidoYPosicion(carrera, equipo);
   document.getElementById("info-presupuesto").textContent = equipo
     ? formatoUSD.format(
         Number(equipo.Presupuesto_Ingresos_Equipo_USD) - Number(equipo.Presupuesto_Gastos_Equipo_USD)

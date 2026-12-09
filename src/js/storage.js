@@ -28,9 +28,25 @@
 //                  marcados como "interesante" por el usuario. keyPath =
 //                  playerKey (ver playerUtils.js), porque esos jugadores no
 //                  viven en la store "jugadores" (son rivales, no se fichan).
+//  - "partidos" (Fase 1.3, fixture.js): todo partido generado para la
+//                  temporada actual (liga + copa local + copas
+//                  internacionales), jugado o no. keyPath autoincremental,
+//                  indexado por temporada y por semana del calendario
+//                  maestro. Ver fixture.js para el formato de cada fila.
+//  - "posiciones" (Fase 1.3, fixture.js): tabla de posiciones de liga por
+//                  pais+division+equipo+temporada. keyPath = string
+//                  "temporada|pais|division|equipoKey".
+//  - "estadoJugadores" (Fase 1.3, motorPartidos.js): estado dinamico de UN
+//                  jugador que cambia partido a partido (cansancio, moral,
+//                  lesion, suspension, estadisticas acumuladas de
+//                  temporada). keyPath = string, "own:<_id>" para jugadores
+//                  propios (ver miEquipo.js) o "rival:<playerKey>" para
+//                  jugadores rivales (ver playerUtils.js) — se arma la
+//                  primera vez que ese jugador participa de un partido
+//                  simulado; antes de eso se usan los valores base del CSV.
 
 const DB_NAME = "futbolManagerDB";
-const DB_VERSION = 2;
+const DB_VERSION = 4;
 
 let dbPromise = null;
 
@@ -67,6 +83,18 @@ function openDB() {
       }
       if (!db.objectStoreNames.contains("marcasInteres")) {
         db.createObjectStore("marcasInteres", { keyPath: "playerKey" });
+      }
+      if (!db.objectStoreNames.contains("partidos")) {
+        const store = db.createObjectStore("partidos", { keyPath: "_id", autoIncrement: true });
+        store.createIndex("byTemporada", "temporada", { unique: false });
+        store.createIndex("bySemana", ["temporada", "semana"], { unique: false });
+        store.createIndex("byEquipo", "equiposEnPartido", { unique: false, multiEntry: true });
+      }
+      if (!db.objectStoreNames.contains("posiciones")) {
+        db.createObjectStore("posiciones", { keyPath: "_clave" });
+      }
+      if (!db.objectStoreNames.contains("estadoJugadores")) {
+        db.createObjectStore("estadoJugadores", { keyPath: "_clave" });
       }
     };
 
@@ -180,13 +208,16 @@ const STORES_RESPALDO = [
   "negociaciones",
   "eventos",
   "marcasInteres",
+  "partidos",
+  "posiciones",
+  "estadoJugadores",
 ];
 
 export async function exportarRespaldo() {
   const resultados = await Promise.all(STORES_RESPALDO.map((s) => getAllRecords(s)));
   const data = {
     _tipo: "futbol-manager-respaldo",
-    _version: 2,
+    _version: 4,
     _exportadoEn: new Date().toISOString(),
   };
   STORES_RESPALDO.forEach((s, i) => {

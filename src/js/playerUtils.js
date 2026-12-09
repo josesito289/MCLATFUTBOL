@@ -4,15 +4,17 @@
 // ver storage.js).
 
 /**
- * El dataset de muestra no trae un identificador unico por jugador (no hay
- * columna "ID"). Mientras no se agregue una en el dataset completo, se arma
- * una clave estable combinando equipo + nombre + edad + posicion, que para
- * esta muestra no se repite. Se documenta como supuesto en el README — si
- * el dataset completo llega a tener nombres duplicados dentro del mismo
- * equipo y edad/posicion, hara falta una columna de ID real.
+ * El dataset no trae un identificador unico por jugador (no hay columna
+ * "ID"). Se arma una clave estable combinando pais + equipo + nombre + edad
+ * + posicion. IMPORTANTE (bug real corregido en la Fase 1.3, al cargar el
+ * dataset completo): el nombre de "Equipo" NO es unico el solo — hay 720
+ * equipos pero solo 300 nombres distintos (varios paises repiten nombre de
+ * club) — asi que hacia falta agregar "Pais" a la clave o jugadores de
+ * paises distintos con el mismo nombre/edad/posicion hubieran colisionado.
+ * Mismo criterio que equipoKey() en fixture.js.
  */
 export function playerKey(jugador) {
-  return `${jugador.Equipo}__${jugador.Nombre_Jugador}__${jugador.Edad}__${jugador.Posicion}`;
+  return `${jugador.Pais}||${jugador.Equipo}__${jugador.Nombre_Jugador}__${jugador.Edad}__${jugador.Posicion}`;
 }
 
 /**

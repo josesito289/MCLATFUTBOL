@@ -252,9 +252,9 @@ async function onCambioLiga() {
 }
 
 async function onCambioEquipoRival() {
-  const { selectEquipoRival } = els();
+  const { selectPais, selectEquipoRival } = els();
   const equipo = selectEquipoRival.value;
-  const jugadores = await getJugadoresPorEquipo(equipo);
+  const jugadores = await getJugadoresPorEquipo(selectPais.value, equipo);
   rivalLista = jugadores.filter((j) => j.Categoria === "Primer Equipo");
   rivalSeleccionado = null;
   pintarTablaRival();

@@ -11,6 +11,7 @@ import * as screenEstadisticas from "./screenEstadisticas.js";
 import * as screenAcademia from "./screenAcademia.js";
 import * as screenPlantilla from "./screenPlantilla.js";
 import * as screenOficina from "./screenOficina.js";
+import * as screenPartido from "./screenPartido.js";
 import { descargarRespaldo } from "./storage.js";
 
 // Cada subpantalla de la Fase 1.2 expone refresh() para repintarse con
@@ -21,6 +22,7 @@ const REFRESH_POR_PANTALLA = {
   "sub-academia": () => screenAcademia.refresh(),
   "sub-plantilla": () => screenPlantilla.refresh(),
   "sub-oficina": () => screenOficina.refresh(),
+  "sub-partido": () => screenPartido.refresh(),
 };
 
 // Pantallas en las que tiene sentido mostrar el joystick/botones/pausa.
@@ -93,6 +95,7 @@ function init() {
   screenAcademia.init();
   screenPlantilla.init();
   screenOficina.init();
+  screenPartido.init();
   wirePausa();
 
   screens.onScreenChange((pantalla) => {

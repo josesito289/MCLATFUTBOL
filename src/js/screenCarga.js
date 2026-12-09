@@ -10,6 +10,7 @@ import { replaceScreen } from "./screens.js";
 import { putRecords, guardarCarreraActual } from "./storage.js";
 import { registrarEvento, CATEGORIAS } from "./noticias.js";
 import { registrarTransaccion } from "./oficina.js";
+import { generarCalendarioTemporada } from "./fixture.js";
 import {
   getPaisesDisponibles,
   getLigasPorPais,
@@ -152,8 +153,8 @@ async function onSubmit(ev) {
 
   try {
     const [equipoRow, jugadoresRows] = await Promise.all([
-      getEquipoPorNombre(datos.equipo),
-      getJugadoresPorEquipo(datos.equipo),
+      getEquipoPorNombre(datos.pais, datos.equipo),
+      getJugadoresPorEquipo(datos.pais, datos.equipo),
     ]);
 
     await putRecords("equipos", [equipoRow]);
@@ -181,6 +182,18 @@ async function onSubmit(ev) {
       `Pretemporada ${datos.temporadaInicio}`
     );
 
+    // Calendario de la temporada (Fase 1.3, fixture.js): las 40 ligas + las
+    // 10 copas locales (ronda 1) + las 2 copas internacionales (fase de
+    // grupos). Se arma una sola vez al crear la carrera; queda persistido
+    // en IndexedDB (store "partidos") listo para cuando exista el motor de
+    // simulacion que lo vaya resolviendo semana a semana.
+    const resumenCalendario = await generarCalendarioTemporada(1);
+    await registrarEvento(
+      CATEGORIAS.GESTION,
+      `Se armó el calendario de la temporada ${datos.temporadaInicio}: ${resumenCalendario.totalFilas} partidos entre liga y copas.`,
+      `Pretemporada ${datos.temporadaInicio}`
+    );
+
     await guardarCarreraActual({
       dtNombre: datos.dtNombre,
       dtNacionalidad: datos.dtNacionalidad,
@@ -190,6 +203,8 @@ async function onSubmit(ev) {
       equipo: datos.equipo,
       temporadaInicio: datos.temporadaInicio,
       fechaInterna: `Pretemporada ${datos.temporadaInicio}`,
+      temporadaActual: 1,
+      semanaActual: 1,
       creadaEn: Date.now(),
     });
 

@@ -51,10 +51,18 @@ export async function getEquiposPorPaisLiga(pais, liga) {
   return equipos.filter((e) => e.Pais === pais && e.Liga === liga);
 }
 
-/** Un equipo puntual por nombre exacto. */
-export async function getEquipoPorNombre(nombreEquipo) {
+/**
+ * Un equipo puntual por pais+nombre. IMPORTANTE (bug real corregido en la
+ * Fase 1.3, al cargar el dataset completo): "Equipo" NO es un nombre unico
+ * en todo el dataset — 151 de los 300 nombres distintos se repiten en 2 o
+ * mas paises (hasta 5 paises distintos para un mismo nombre). Buscar solo
+ * por nombre podia devolver el equipo de OTRO pais. `pais` es obligatorio
+ * a partir de ahora; se deja `undefined` como ultimo recurso por compatibilidad
+ * pero cualquier llamador nuevo debe pasarlo siempre.
+ */
+export async function getEquipoPorNombre(pais, nombreEquipo) {
   const equipos = await loadEquiposCSV();
-  return equipos.find((e) => e.Equipo === nombreEquipo) || null;
+  return equipos.find((e) => (pais === undefined || e.Pais === pais) && e.Equipo === nombreEquipo) || null;
 }
 
 /** Todos los equipos de una liga (para tablas de posiciones). */
@@ -63,21 +71,42 @@ export async function getEquiposDeLiga(liga) {
   return equipos.filter((e) => e.Liga === liga);
 }
 
-/** Jugadores (primer equipo + filial) de un equipo puntual. */
-export async function getJugadoresPorEquipo(nombreEquipo) {
+/**
+ * Todos los equipos de un pais+division (Fase 1.3, fixture.js): el nombre de
+ * "Equipo" SOLO es unico dentro de su propio pais (hay 720 filas pero solo
+ * 300 nombres distintos — varios paises reusan el mismo nombre de club), asi
+ * que a partir de aca el identificador real de un equipo es siempre
+ * Pais+Equipo (ver equipoKey() en fixture.js), nunca el nombre solo.
+ */
+export async function getEquiposPorPaisDivision(pais, division) {
+  const equipos = await loadEquiposCSV();
+  return equipos.filter((e) => e.Pais === pais && String(e.Division) === String(division));
+}
+
+/** Todos los equipos de un pais (las 4 divisiones). */
+export async function getEquiposPorPais(pais) {
+  const equipos = await loadEquiposCSV();
+  return equipos.filter((e) => e.Pais === pais);
+}
+
+/**
+ * Jugadores (primer equipo + filial) de un equipo puntual, por pais+nombre
+ * (mismo motivo que getEquipoPorNombre: el nombre solo no alcanza).
+ */
+export async function getJugadoresPorEquipo(pais, nombreEquipo) {
   const jugadores = await loadJugadoresCSV();
-  return jugadores.filter((j) => j.Equipo === nombreEquipo);
+  return jugadores.filter((j) => (pais === undefined || j.Pais === pais) && j.Equipo === nombreEquipo);
 }
 
 /** Solo el Primer Equipo de un equipo puntual (para Plantilla y transferencias). */
-export async function getPrimerEquipoPorEquipo(nombreEquipo) {
-  const jugadores = await getJugadoresPorEquipo(nombreEquipo);
+export async function getPrimerEquipoPorEquipo(pais, nombreEquipo) {
+  const jugadores = await getJugadoresPorEquipo(pais, nombreEquipo);
   return jugadores.filter((j) => j.Categoria === "Primer Equipo");
 }
 
 /** Solo el Filial de un equipo puntual (para Academia juvenil). */
-export async function getFilialPorEquipo(nombreEquipo) {
-  const jugadores = await getJugadoresPorEquipo(nombreEquipo);
+export async function getFilialPorEquipo(pais, nombreEquipo) {
+  const jugadores = await getJugadoresPorEquipo(pais, nombreEquipo);
   return jugadores.filter((j) => j.Categoria === "Filial");
 }
 

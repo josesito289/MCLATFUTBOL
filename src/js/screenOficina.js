@@ -206,7 +206,7 @@ async function refrescarTodo() {
 export async function refresh() {
   carrera = await getCarreraActual();
   if (!carrera) return;
-  equipoRow = await getEquipoPorNombre(carrera.equipo);
+  equipoRow = await getEquipoPorNombre(carrera.pais, carrera.equipo);
 
   els().saldoInicialTexto.hidden = true;
   await refrescarTodo();
